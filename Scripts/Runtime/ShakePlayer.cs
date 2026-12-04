@@ -4,6 +4,7 @@ namespace Z3.CameraShake
 {
     public enum EShakeMethod
     {
+        None,
         Awake,
         OnEnable,
         Start,
