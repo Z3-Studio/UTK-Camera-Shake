@@ -45,9 +45,9 @@ namespace Z3.CameraShake
                 if (!currentPerlin)
                     return;
 
-                currentPerlin.NoiseProfile = result;
-                currentPerlin.AmplitudeGain = result.power;
-                currentPerlin.FrequencyGain = result.power;
+                currentPerlin.NoiseProfile = result.NoiseSettings;
+                currentPerlin.AmplitudeGain = result.Power;
+                currentPerlin.FrequencyGain = result.Power;
             }
             else
             {

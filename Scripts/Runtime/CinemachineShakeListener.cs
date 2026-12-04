@@ -33,9 +33,9 @@ namespace Z3.CameraShake
         {
             if (Shaker.ShakeActive)
             {
-                basicMultiChannelPerlin.NoiseProfile = result;
-                basicMultiChannelPerlin.AmplitudeGain = result.power * effectMultiplier;
-                basicMultiChannelPerlin.FrequencyGain = result.power * effectMultiplier;
+                basicMultiChannelPerlin.NoiseProfile = result.NoiseSettings;
+                basicMultiChannelPerlin.AmplitudeGain = result.Power * effectMultiplier;
+                basicMultiChannelPerlin.FrequencyGain = result.Power * effectMultiplier;
             }
             else
             {

@@ -21,15 +21,22 @@ namespace Z3.CameraShake
             if (!enable)
                 UpdateShake(new ShakeResult());
         }
-            
-        public static void RequestShake(ShakeData shake) => Instance.OnShake(shake);
+        
+        public static ShakeInstance RequestShake(ShakeData shake) => Instance.OnShake(shake);
 
-        private void OnShake(ShakeData shake)
+        private ShakeInstance OnShake(ShakeData shake)
         {
-            if (currentShake != null && currentShake.ShakeParameters.Priority > shake.Priority)
-                return;
+            ShakeInstance instance = new(shake);
 
-            currentShake = new ShakeInstance(shake);
+            if (currentShake != null && currentShake.ShakeParameters.Priority > shake.Priority)
+            {
+                instance.StopImmediate(); // Note: Low priority shake is rejected, this method change the state to finished
+                return instance;
+            }
+
+            currentShake?.StopImmediate();
+            currentShake = instance;
+            return instance;
         }
 
         private void Update()

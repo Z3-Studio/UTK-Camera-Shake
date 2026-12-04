@@ -17,6 +17,7 @@ namespace Z3.CameraShake
         [SerializeField] private float fadeIn;
         [Min(0)]
         [SerializeField] private float duration = 1;
+        [SerializeField] private bool loop;
         [Range(0, 10)]
         [SerializeField] private float fadeOut;
         [Hide]
@@ -27,12 +28,13 @@ namespace Z3.CameraShake
         public const string NoiseSettingsField = nameof(noiseSettings);
 
         [ShowProperty]
-        public float TotalDuration => fadeIn + duration + fadeOut;
+        public string TotalDuration => loop ? "Infinity" : (fadeIn + duration + fadeOut).ToString();
 
         public int Priority => priority;
         public float FadeIn => fadeIn;
         public float FadeOut => fadeOut;
         public float Duration => duration;
+        public bool Loop => loop;
 
         public void InvokeShaker() => Shaker.RequestShake(this);
     }

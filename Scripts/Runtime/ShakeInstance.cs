@@ -26,7 +26,7 @@
         private float FadeInTime => ShakeParameters.FadeIn;
         private float FadeOutTime => ShakeParameters.FadeOut;
 
-        public ShakeInstance(ShakeData parameters)
+        internal ShakeInstance(ShakeData parameters)
         {
             ShakeParameters = parameters;
             State = ShakeState.FadingIn;
@@ -37,8 +37,11 @@
         /// </summary>
         /// <param name="deltaTime">The delta time value to use. Typically this will be Time.deltaTime.</param>
         /// <returns>A ShakeResult containing the parameters of the current shake.</returns>
-        public ShakeResult UpdateShake(float deltaTime)
+        internal ShakeResult UpdateShake(float deltaTime)
         {
+            if (deltaTime == 0)
+                return new ShakeResult(ShakeParameters.NoiseSettings, 0f);
+
             // Update noise timer
             noiseTimer += deltaTime;
 
@@ -54,14 +57,14 @@
             }
             else if (State == ShakeState.Sustained)
             {
-                if (noiseTimer >= FadeInTime + Duration)
+                if (!ShakeParameters.Loop && noiseTimer >= FadeInTime + Duration)
                 {
                     State = ShakeState.FadingOut;
                 }
             }
             else if (State == ShakeState.FadingOut)
             {
-                fadeTransition -= deltaTime / FadeOutTime; 
+                fadeTransition -= deltaTime / FadeOutTime;
                 if (fadeTransition <= 0f)
                 {
                     fadeTransition = 0f;
@@ -71,6 +74,20 @@
 
             // Get shake values
             return new ShakeResult(ShakeParameters.NoiseSettings, fadeTransition);
+        }
+
+        public void StopWithFade()
+        {
+            if (State is ShakeState.FadingIn or ShakeState.Sustained)
+            {
+                State = ShakeState.FadingOut;
+            }
+        }
+
+        public void StopImmediate()
+        {
+            fadeTransition = 0f;
+            State = ShakeState.Stopped;
         }
     }
 }
