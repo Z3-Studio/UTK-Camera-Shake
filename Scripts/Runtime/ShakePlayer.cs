@@ -28,7 +28,7 @@ namespace Z3.CameraShake
         [SerializeField] private ShakeData shakeData;
         [SerializeField] private EShakeMethod playMethod = EShakeMethod.OnEnable;
         [SerializeField] private EShakeMethod stopMethod = EShakeMethod.OnDisable;
-        [SerializeField] private ShakeStopMode stopMode;
+        [SerializeField] private EShakeStopMode stopMode;
 
         public bool IsPlaying => instance != null && !instance.IsFinished;
 
@@ -60,7 +60,7 @@ namespace Z3.CameraShake
             if (instance == null)
                 return;
 
-            if (stopMode == ShakeStopMode.Immediate)
+            if (stopMode == EShakeStopMode.Immediate)
             {
                 instance.StopImmediate();
             }
