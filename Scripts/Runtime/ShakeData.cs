@@ -27,7 +27,7 @@ namespace Z3.CameraShake
 
         public const string NoiseSettingsField = nameof(noiseSettings);
 
-        [ShowProperty]
+        [ShowInInspector]
         public string TotalDuration => loop ? "Infinity" : (fadeIn + duration + fadeOut).ToString();
 
         public int Priority => priority;
