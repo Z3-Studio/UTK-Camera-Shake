@@ -1,4 +1,3 @@
-using System.Reflection;
 using UnityEditor;
 using UnityEngine.UIElements;
 using Unity.Cinemachine;
@@ -22,8 +21,8 @@ namespace Z3.CameraShake.Editor
             noiseProfile.name = nameof(NoiseSettings);
 
             // Set Noise Settings Field
-            shakeData.GetType()
-                .GetField(ShakeData.NoiseSettingsField, BindingFlags.NonPublic | BindingFlags.Instance)
+            typeof(ShakeData)
+                .GetProperty(nameof(ShakeData.NoiseSettings))
                 .SetValue(shakeData, noiseProfile);
 
             // Get path and name

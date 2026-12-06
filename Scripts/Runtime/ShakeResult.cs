@@ -7,7 +7,7 @@ namespace Z3.CameraShake
     /// </summary>
     public class ShakeResult
     {
-        /// <summary> Value between 0 ~ 1 </summary>
+        /// <summary> Usually between 0 ~ 1, the intensity curve multiplier can go above </summary>
         public float Power { get; }
         public NoiseSettings NoiseSettings { get; }
 

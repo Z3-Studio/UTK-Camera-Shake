@@ -9,7 +9,8 @@
     "com.z3.utils": "1.0.4",
     "com.z3.ui-builder": "0.1.4-beta",
     "com.z3.node-graph": "0.4.1-beta",
-    "com.unity.cinemachine": "3.1.1"
+    "com.unity.cinemachine": "3.1.1",
+    "com.unity.modules.particlesystem": "1.0.0"
   },
   "keywords": [
     "Unity",

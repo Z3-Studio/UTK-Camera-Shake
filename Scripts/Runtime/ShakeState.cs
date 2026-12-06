@@ -8,10 +8,10 @@
         /// <summary>
         /// The shake is starting / fading in.
         /// </summary>
-        FadingIn,
+        FadingIn, // TODO: Unused since ShakeData has an intensity curve, remove with the legacy fields
 
         /// <summary>
-        /// The shake has reached its full strength and is now constant.
+        /// The shake is playing its intensity curve.
         /// </summary>
         Sustained,
 

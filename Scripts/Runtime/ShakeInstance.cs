@@ -1,4 +1,6 @@
-﻿namespace Z3.CameraShake
+﻿using UnityEngine;
+
+namespace Z3.CameraShake
 {
     /// <summary>
     /// A container that contains data for a shake instance.
@@ -19,17 +21,14 @@
 
         public bool IsFinished => State == ShakeState.Stopped;
 
-        private float noiseTimer;
-        private float fadeTransition;
-
-        private float Duration => ShakeParameters.Duration;
-        private float FadeInTime => ShakeParameters.FadeIn;
-        private float FadeOutTime => ShakeParameters.FadeOut;
+        private readonly float lerpFactor = Random.value;
+        private float time;
+        private float fade = 1f;
 
         internal ShakeInstance(ShakeData parameters)
         {
             ShakeParameters = parameters;
-            State = ShakeState.FadingIn;
+            State = ShakeState.Sustained;
         }
 
         /// <summary>
@@ -42,52 +41,38 @@
             if (deltaTime == 0)
                 return new ShakeResult(ShakeParameters.NoiseSettings, 0f);
 
-            // Update noise timer
-            noiseTimer += deltaTime;
+            time += deltaTime;
 
-            // Update fade timer
-            if (State == ShakeState.FadingIn)
+            if (State == ShakeState.FadingOut)
             {
-                fadeTransition += deltaTime / FadeInTime;
-                if (fadeTransition >= 1f)
+                fade -= deltaTime / ShakeParameters.FadeOut;
+                if (fade <= 0f)
                 {
-                    fadeTransition = 1f;
-                    State = ShakeState.Sustained;
-                }
-            }
-            else if (State == ShakeState.Sustained)
-            {
-                if (!ShakeParameters.Loop && noiseTimer >= FadeInTime + Duration)
-                {
-                    State = ShakeState.FadingOut;
-                }
-            }
-            else if (State == ShakeState.FadingOut)
-            {
-                fadeTransition -= deltaTime / FadeOutTime;
-                if (fadeTransition <= 0f)
-                {
-                    fadeTransition = 0f;
                     State = ShakeState.Stopped;
                 }
             }
 
-            // Get shake values
-            return new ShakeResult(ShakeParameters.NoiseSettings, fadeTransition);
+            if (!ShakeParameters.Loop && time >= ShakeParameters.Duration)
+            {
+                State = ShakeState.Stopped;                
+            }
+
+            if (IsFinished)
+                return new ShakeResult(ShakeParameters.NoiseSettings, 0f);
+
+            float normalizedTime = Mathf.Repeat(time, ShakeParameters.Duration) / ShakeParameters.Duration;
+            float power = ShakeParameters.Intensity.Evaluate(normalizedTime, lerpFactor) * fade;
+            return new ShakeResult(ShakeParameters.NoiseSettings, power);
         }
 
         public void StopWithFade()
         {
-            if (State is ShakeState.FadingIn or ShakeState.Sustained)
+            if (State == ShakeState.Sustained)
             {
                 State = ShakeState.FadingOut;
             }
         }
 
-        public void StopImmediate()
-        {
-            fadeTransition = 0f;
-            State = ShakeState.Stopped;
-        }
+        public void StopImmediate() => State = ShakeState.Stopped;
     }
 }
