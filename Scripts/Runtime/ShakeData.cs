@@ -11,7 +11,6 @@ namespace Z3.CameraShake
     /// Note: CreateAssetMenu is created by Editor class
     public class ShakeData : ScriptableObject
     {
-        [Title("Shake Parameters")]
         [field: SerializeField] public int Priority { get; private set; }
         
         [field: SerializeField, Min(0.01f), Space] public float Duration { get; private set; } = 1f;

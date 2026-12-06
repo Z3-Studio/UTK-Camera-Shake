@@ -41,10 +41,12 @@ namespace Z3.CameraShake.Editor
             serializedObject.Update();
 
             VisualElement inspector = base.CreateInspectorGUI();
+            TitleView title = new("Shake Parameters");
             VisualElement allButtons = CreateCopyPasteButtons("All", CopyAll, PasteAll);
             VisualElement script = inspector.Q("PropertyField:m_Script");
             int scriptIndex = script.parent.IndexOf(script);
-            script.parent.Insert(scriptIndex + 1, allButtons);
+            script.parent.Insert(scriptIndex + 1, title);
+            script.parent.Insert(scriptIndex + 2, allButtons);
 
             TitleView.AddTitle(inspector, "Noise Settings");
             VisualElement noiseButtons = CreateCopyPasteButtons("Noise", CopyNoise, PasteNoise);
