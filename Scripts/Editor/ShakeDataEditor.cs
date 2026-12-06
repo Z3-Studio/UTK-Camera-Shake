@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEditor;
 using UnityEngine.UIElements;
 using Unity.Cinemachine;
@@ -15,31 +16,21 @@ namespace Z3.CameraShake.Editor
         [MenuItem(Z3Path.MenuItemCreate + "Shake Data", false, 0)]
         public static void CreateColorGradient(MenuCommand _)
         {
-            // Create assets
-            ShakeData shakeData = CreateInstance<ShakeData>();
-            NoiseSettings noiseProfile = CreateInstance<NoiseSettings>();
-            noiseProfile.name = nameof(NoiseSettings);
-
-            // Set Noise Settings Field
-            typeof(ShakeData)
-                .GetProperty(nameof(ShakeData.NoiseSettings))
-                .SetValue(shakeData, noiseProfile);
-
             // Get path and name
             string path = AssetDatabase.GetAssetPath(Selection.activeObject);
             string assetPathAndName = AssetDatabase.GenerateUniqueAssetPath($"{path}/{nameof(ShakeData)}.asset");
 
-            // Create asset and insert the NoiseSettings as SubAsset
+            // Create asset with the NoiseSettings as SubAsset
+            ShakeData shakeData = CreateInstance<ShakeData>();
             AssetDatabase.CreateAsset(shakeData, assetPathAndName);
-            AssetDatabase.AddObjectToAsset(noiseProfile, shakeData);
-
-            // Save
-            AssetDatabase.SaveAssets();
-            AssetDatabase.Refresh();
+            EnsureNoiseSettings(shakeData);
         }
 
         public override VisualElement CreateInspectorGUI()
         {
+            EnsureNoiseSettings(Target);
+            serializedObject.Update();
+
             VisualElement inspector = base.CreateInspectorGUI();
 
             TitleView.AddTitle(inspector, "Noise Settings");
@@ -48,6 +39,30 @@ namespace Z3.CameraShake.Editor
             inspector.Add(noiseSettings);
 
             return inspector;
+        }
+
+        private static void EnsureNoiseSettings(ShakeData shakeData)
+        {
+            if (shakeData.NoiseSettings)
+                return;
+
+            // Find the SubAsset, otherwise create it
+            string path = AssetDatabase.GetAssetPath(shakeData);
+            NoiseSettings noiseSettings = AssetDatabase.LoadAllAssetsAtPath(path).OfType<NoiseSettings>().FirstOrDefault();
+
+            if (!noiseSettings)
+            {
+                noiseSettings = CreateInstance<NoiseSettings>();
+                noiseSettings.name = nameof(NoiseSettings);
+                AssetDatabase.AddObjectToAsset(noiseSettings, shakeData);
+            }
+
+            typeof(ShakeData)
+                .GetProperty(nameof(ShakeData.NoiseSettings))
+                .SetValue(shakeData, noiseSettings);
+
+            EditorUtility.SetDirty(shakeData);
+            AssetDatabase.SaveAssetIfDirty(shakeData);
         }
     }
 }
