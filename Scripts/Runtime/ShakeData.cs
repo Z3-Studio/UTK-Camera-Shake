@@ -20,15 +20,9 @@ namespace Z3.CameraShake
         [field: SerializeField, Space] public bool Loop { get; private set; }
         
         [field: Range(0, 10), EnableIf(nameof(Loop)), Tooltip("Only used by StopWithFade")]
-        [field: SerializeField] public float FadeOut { get; private set; }
+        [field: SerializeField] public float FadeOut { get; private set; } = 0.2f;
         
         [field: SerializeField, Hide] public NoiseSettings NoiseSettings { get; private set; }
-
-        // TODO: Remove, unused and kept only to preserve serialized values
-        [Title("Legacy")]
-        [SerializeField] private float fadeIn;
-        [SerializeField] private float duration;
-        [SerializeField] private float fadeOut;
 
         public void InvokeShaker() => Shaker.RequestShake(this);
     }
