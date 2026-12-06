@@ -10,18 +10,12 @@ namespace Z3.CameraShake
     public class Shaker : Singleton<Shaker>
     {
         public static event Action<ShakeResult> OnUpdateShake;
-        public static bool ShakeActive { get; private set; } = true;
+        public static float GlobalIntensity { get; private set; } = 1f;
 
         private ShakeInstance currentShake;
 
-        public static void SetActiveShake(bool enable)
-        {
-            ShakeActive = enable;
+        public static void SetGlobalIntensity(float intensity) => GlobalIntensity = intensity;
 
-            if (!enable)
-                UpdateShake(new ShakeResult());
-        }
-        
         public static ShakeInstance RequestShake(ShakeData shake) => Instance.OnShake(shake);
 
         private ShakeInstance OnShake(ShakeData shake)

@@ -31,18 +31,10 @@ namespace Z3.CameraShake
 
         public void OnUpdateShake(ShakeResult result)
         {
-            if (Shaker.ShakeActive)
-            {
-                basicMultiChannelPerlin.NoiseProfile = result.NoiseSettings;
-                basicMultiChannelPerlin.AmplitudeGain = result.Power * effectMultiplier;
-                basicMultiChannelPerlin.FrequencyGain = result.Power * effectMultiplier;
-            }
-            else
-            {
-                basicMultiChannelPerlin.NoiseProfile = null;
-                basicMultiChannelPerlin.AmplitudeGain = 0f;
-                basicMultiChannelPerlin.FrequencyGain = 0f;
-            }
+            float power = result.Power * effectMultiplier * Shaker.GlobalIntensity;
+            basicMultiChannelPerlin.NoiseProfile = result.NoiseSettings;
+            basicMultiChannelPerlin.AmplitudeGain = power;
+            basicMultiChannelPerlin.FrequencyGain = power;
         }
     }
 }

@@ -40,19 +40,13 @@ namespace Z3.CameraShake
         {
             lastResult = result;
 
-            if (Shaker.ShakeActive)
-            {
-                if (!currentPerlin)
-                    return;
+            if (!currentPerlin)
+                return;
 
-                currentPerlin.NoiseProfile = result.NoiseSettings;
-                currentPerlin.AmplitudeGain = result.Power;
-                currentPerlin.FrequencyGain = result.Power;
-            }
-            else
-            {
-                ClearPerlin();
-            }
+            float power = result.Power * Shaker.GlobalIntensity;
+            currentPerlin.NoiseProfile = result.NoiseSettings;
+            currentPerlin.AmplitudeGain = power;
+            currentPerlin.FrequencyGain = power;
         }
 
         private void OnCameraActivated(ActivationEventParams evt)
