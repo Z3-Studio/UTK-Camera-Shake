@@ -1,4 +1,5 @@
 ﻿using System;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using Z3.Utils;
 
@@ -7,7 +8,8 @@ namespace Z3.CameraShake
     /// <summary>
     /// Receive the shake parameters and send them to the listeners
     /// </summary>
-    public class Shaker : Singleton<Shaker>
+    [AutoStaticsCleanup]
+    public partial class Shaker : Singleton<Shaker>
     {
         public static event Action<ShakeResult> OnUpdateShake;
         public static float GlobalIntensity { get; private set; } = 1f;
